@@ -44,13 +44,14 @@ with t1:
     tiers = {}
     for nd in G.nodes: tiers.setdefault(TIERS.get(nd, 2), []).append(nd)
     pos = {nd: (t, -j + len(v) / 2) for t, v in tiers.items() for j, nd in enumerate(v)}
-    fig, ax = plt.subplots(figsize=(10, 5))
-    nx.draw_networkx_nodes(G, pos, node_color=["#d9534f" if nd == SINK else "#5b9bd5" for nd in G.nodes], node_size=2200, ax=ax)
-    nx.draw_networkx_labels(G, pos, font_size=7, font_color="white", ax=ax)
+    if SINK in pos: pos[SINK] = (pos[SINK][0], min(y for _, y in pos.values()))  # keep outcome clear of other edges
+    fig, ax = plt.subplots(figsize=(11, 6))
+    nx.draw_networkx_nodes(G, pos, node_color=["#d9534f" if nd == SINK else "#5b9bd5" for nd in G.nodes], node_size=3000, ax=ax)
+    nx.draw_networkx_labels(G, pos, labels={nd: nd.replace("_", "\n") for nd in G.nodes}, font_size=8, font_color="white", ax=ax)
     for assumed in (False, True):
         el = [e for e in G.edges if G.edges[e]["assumed"] == assumed]
         col = ["#2e8b57" if (not sim or e in TRUE_EDGES) else "#d9534f" for e in el]
-        nx.draw_networkx_edges(G, pos, edgelist=el, edge_color=col, style="dashed" if assumed else "solid", arrows=True, arrowsize=18, node_size=2200, width=2, ax=ax)
+        nx.draw_networkx_edges(G, pos, edgelist=el, edge_color=col, style="dashed" if assumed else "solid", arrows=True, arrowsize=18, node_size=3000, width=2, connectionstyle="arc3,rad=0.15", ax=ax)
     ax.axis("off"); st.pyplot(fig)
     st.caption("Solid = orientation inferred from data. Dashed = orientation assumed from physical time-order. " + ("Green = matches the true simulator, red = wrong." if sim else ""))
     if sim:
