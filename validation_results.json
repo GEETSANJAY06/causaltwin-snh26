@@ -1,0 +1,36 @@
+{
+  "edges_learned": 10.0,
+  "skeleton_precision": 1.0,
+  "skeleton_recall": 1.0,
+  "directed_precision": 1.0,
+  "directed_recall": 1.0,
+  "do_vibration": {
+    "naive": -0.03098569227022463,
+    "causal": 0.0,
+    "true": 0.0
+  },
+  "do_power_draw": {
+    "naive": 0.013566856451936227,
+    "causal": 0.0,
+    "true": 0.0
+  },
+  "do_core_temp": {
+    "naive": -0.158474702138711,
+    "causal": -0.15856034286862888,
+    "true": -0.1533484231754132
+  },
+  "states": 25.0,
+  "pred_before": 0.587035647185353,
+  "pred_after": 0.04838807674170866,
+  "true_before": 0.5687358761992622,
+  "true_after": 0.04703274987433999,
+  "mean_abs_error_after": 0.002766919312226638,
+  "mean_cost": 0.589,
+  "target_reached_rate": 1.0,
+  "bootstrap_min_true_edge_freq": 1.0,
+  "risk_reduction_ci90": [
+    0.3429839462870927,
+    0.3700248410158956,
+    0.40977753760329555
+  ]
+}
